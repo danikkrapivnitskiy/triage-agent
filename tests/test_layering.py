@@ -13,7 +13,9 @@ def _imported_modules(path: Path) -> set[str]:
     for node in ast.walk(ast.parse(path.read_text())):
         if isinstance(node, ast.Import):
             modules.update(alias.name for alias in node.names)
-        elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
+        elif isinstance(node, ast.ImportFrom):
+            assert not node.level, f"{path}: relative imports hide the layering; use absolute ones"
+            assert node.module
             if node.module in {"triage", "evals"}:  # ``from triage import cli`` names a module
                 modules.update(f"{node.module}.{alias.name}" for alias in node.names)
             else:

@@ -1,7 +1,8 @@
 """Read access to a failed-run fixture folder: JUnit XML, history, logs and test sources.
 
 The one place that knows the folder layout and keeps every path inside the fixture root.
-Depends only on ``enums`` and the standard library, so tools, hooks and evals can share it.
+Depends only on ``enums``/``models``, pydantic and the standard library,
+so tools, hooks and evals can share it.
 """
 
 import xml.etree.ElementTree as ET

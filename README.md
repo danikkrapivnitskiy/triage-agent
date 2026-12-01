@@ -43,9 +43,6 @@ evals: dataset (jsonl) -> harness (N runs/case) -> graders (outcome, grounding, 
 - Layering (checked by `tests/test_layering.py`): `cli` -> `factory` -> `agent`/`tools` -> `fixture`
   (enums/models only); `evals` use `triage.factory` and `triage.fixture`, never `cli`, and `triage`
   never imports `evals`.
-- Layering (checked by `tests/test_layering.py`): `cli` -> `factory` -> `agent`/`tools` -> `fixture`
-  (enums/models only); `evals` use `triage.factory` and `triage.fixture`, never `cli`, and `triage`
-  never imports `evals`.
 - Tools are schema-first: `@tool` over a pydantic model; adding a tool needs no loop change.
 - Hooks are plain functions on 4 events (`pre_run`, `pre_tool`, `post_tool`, `post_run`);
   6 are provided (fixture validation, path guard, call limit, secret redaction, truncation,
