@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="pytest" tests="4" failures="1" errors="0" time="2.41">
+    <testcase id="tc_3101" name="test_checkout_applies_member_rate" classname="tests.test_pricing" file="tests/test_pricing.py" time="0.04">
+      <failure type="AssertionError" message="assert Decimal('180.00') == Decimal('160.00')">tests/test_pricing.py:13: AssertionError</failure>
+    </testcase>
+    <testcase id="tc_3102" name="test_checkout_without_rate_keeps_subtotal" classname="tests.test_pricing" file="tests/test_pricing.py" time="0.01"/>
+    <testcase id="tc_3103" name="test_cart_rejects_negative_quantity" classname="tests.test_cart" file="tests/test_cart.py" time="0.02"/>
+    <testcase id="tc_3104" name="test_cart_merges_duplicate_lines" classname="tests.test_cart" file="tests/test_cart.py" time="0.02"/>
+  </testsuite>
+</testsuites>

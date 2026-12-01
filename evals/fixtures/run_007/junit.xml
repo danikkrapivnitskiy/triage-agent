@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="surefire" tests="3" failures="0" errors="1" time="0.41">
+    <testcase id="tc_8701" name="guestCartAcceptsWelcomeCoupon" classname="com.acme.checkout.CouponServiceTest" file="tests/CouponServiceTest.java" time="0.021">
+      <error type="java.lang.NullPointerException" message="Cannot invoke &quot;com.acme.checkout.Customer.tier()&quot; because the return value of &quot;com.acme.checkout.Cart.customer()&quot; is null">at com.acme.checkout.CouponService.apply(CouponService.java:57)</error>
+    </testcase>
+    <testcase id="tc_8702" name="memberCartGetsTierDiscount" classname="com.acme.checkout.CouponServiceTest" file="tests/CouponServiceTest.java" time="0.012"/>
+    <testcase id="tc_8703" name="unknownCodeLeavesPriceUnchanged" classname="com.acme.checkout.CouponServiceTest" file="tests/CouponServiceTest.java" time="0.003"/>
+  </testsuite>
+</testsuites>

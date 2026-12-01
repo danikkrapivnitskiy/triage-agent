@@ -1,0 +1,98 @@
+{
+  "verdict": {
+    "category": "env_issue",
+    "confidence": 1.0,
+    "evidence": [
+      "java.lang.UnsupportedClassVersionError: com/acme/time/IsoParser has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0"
+    ],
+    "suggested_action": "The test classes were compiled with Java 21 (class file version 65.0) but the test runtime is using Java 17 (class file version 61.0). Either upgrade the runtime Java version to Java 21+ or recompile the classes with a Java version compatible with Java 17."
+  },
+  "stop_reason": "final",
+  "steps": 2,
+  "events": [
+    {
+      "step": 1,
+      "type": "model",
+      "tool": null,
+      "args": null,
+      "result": "I'll start by listing the failures in this CI run.",
+      "error": null,
+      "hook": null,
+      "reason": null,
+      "usage": {
+        "input_tokens": 1602,
+        "output_tokens": 49
+      }
+    },
+    {
+      "step": 1,
+      "type": "tool_call",
+      "tool": "list_failures",
+      "args": {},
+      "result": null,
+      "error": null,
+      "hook": null,
+      "reason": null,
+      "usage": null
+    },
+    {
+      "step": 1,
+      "type": "tool_result",
+      "tool": "list_failures",
+      "args": null,
+      "result": "[{\"test_id\": \"tc_9101\", \"name\": \"parsesOffsetDates\", \"error_type\": \"java.lang.UnsupportedClassVersionError\", \"message\": \"com/acme/time/IsoParser has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0\", \"duration_s\": 0.011}, {\"test_id\": \"tc_9102\", \"name\": \"rejectsGarbage\", \"error_type\": \"java.lang.UnsupportedClassVersionError\", \"message\": \"com/acme/time/IsoParser has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0\", \"duration_s\": 0.004}]",
+      "error": null,
+      "hook": null,
+      "reason": null,
+      "usage": null
+    },
+    {
+      "step": 2,
+      "type": "model",
+      "tool": null,
+      "args": null,
+      "result": "Perfect! I have the failure information. Both failing tests have the same error: `java.lang.UnsupportedClassVersionError` indicating that the class file version 65.0 (Java 21) is not compatible with the Java Runtime that only recognizes up to version 61.0 (Java 17).\n\nThis is clearly an environment issue - the code was compiled with a newer Java version than what the test runtime has available. Let me submit the verdict.",
+      "error": null,
+      "hook": null,
+      "reason": null,
+      "usage": {
+        "input_tokens": 1872,
+        "output_tokens": 334
+      }
+    },
+    {
+      "step": 2,
+      "type": "tool_call",
+      "tool": "submit_verdict",
+      "args": {
+        "category": "env_issue",
+        "confidence": 1,
+        "evidence": [
+          "java.lang.UnsupportedClassVersionError: com/acme/time/IsoParser has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0"
+        ],
+        "suggested_action": "The test classes were compiled with Java 21 (class file version 65.0) but the test runtime is using Java 17 (class file version 61.0). Either upgrade the runtime Java version to Java 21+ or recompile the classes with a Java version compatible with Java 17."
+      },
+      "result": null,
+      "error": null,
+      "hook": null,
+      "reason": null,
+      "usage": null
+    },
+    {
+      "step": 2,
+      "type": "tool_result",
+      "tool": "submit_verdict",
+      "args": null,
+      "result": "verdict accepted: env_issue",
+      "error": null,
+      "hook": null,
+      "reason": null,
+      "usage": null
+    }
+  ],
+  "usage": {
+    "input_tokens": 3474,
+    "output_tokens": 383
+  },
+  "duration_s": 3.2494941250042757
+}

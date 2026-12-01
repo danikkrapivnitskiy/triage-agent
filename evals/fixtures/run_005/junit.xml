@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="jest" tests="3" failures="1" errors="0" time="31.4">
+    <testcase id="tc_7501" name="loads catalog for storefront" classname="cart.catalog" file="tests/catalog.test.js" time="30.2">
+      <failure type="Error" message="getaddrinfo EAI_AGAIN catalog-mirror.invalid">at tests/catalog.test.js:5</failure>
+    </testcase>
+    <testcase id="tc_7502" name="formats price with currency" classname="cart.format" file="tests/catalog.test.js" time="0.01"/>
+    <testcase id="tc_7503" name="sorts catalog by name" classname="cart.format" file="tests/catalog.test.js" time="0.01"/>
+  </testsuite>
+</testsuites>

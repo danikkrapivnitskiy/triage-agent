@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="pytest" tests="3" failures="1" errors="0" time="0.09">
+    <testcase id="tc_9401" name="test_parse_compound_duration" classname="tests.test_durations" file="tests/test_durations.py" time="0.01">
+      <failure type="AssertionError" message="assert 1801 == 5400">tests/test_durations.py:7: AssertionError</failure>
+    </testcase>
+    <testcase id="tc_9402" name="test_parse_minutes_only" classname="tests.test_durations" file="tests/test_durations.py" time="0.01"/>
+    <testcase id="tc_9403" name="test_parse_rejects_empty" classname="tests.test_durations" file="tests/test_durations.py" time="0.01"/>
+  </testsuite>
+</testsuites>

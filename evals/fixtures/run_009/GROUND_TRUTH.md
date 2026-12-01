@@ -1,0 +1,2 @@
+flaky. The invoice is created at 08:14:59.998 and the test computes `expected` after the clock crossed the second boundary, so the values differ by exactly one second; history.json shows 3 failures in the last 10 runs for both failing tests, while their siblings never failed.
+Distractor: an assertion mismatch looks like a product or test bug, but the one-second gap, the sub-second creation time in the log and the intermittent history point to a timing race.

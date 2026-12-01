@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="jest" tests="3" failures="1" errors="0" time="0.92">
+    <testcase id="tc_9301" name="shows display name from the API" classname="profile.loader" file="tests/profile.test.js" time="0.014">
+      <failure type="TypeError" message="response.json is not a function">at loadProfile (src/profile.js:9:34)</failure>
+    </testcase>
+    <testcase id="tc_9302" name="falls back to anonymous when the API is down" classname="profile.loader" file="tests/profile.test.js" time="0.004"/>
+    <testcase id="tc_9303" name="caches the profile for a minute" classname="profile.cache" file="tests/cache.test.js" time="0.006"/>
+  </testsuite>
+</testsuites>

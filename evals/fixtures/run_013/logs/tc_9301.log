@@ -1,0 +1,32 @@
+> profile-web@4.0.2 test
+> jest --ci
+
+ FAIL  tests/profile.test.js
+  profile
+    ✕ shows display name from the API (14 ms)
+    ✓ falls back to anonymous when the API is down (4 ms)
+
+ PASS  tests/cache.test.js
+  cache
+    ✓ caches the profile for a minute (6 ms)
+
+  ● profile › shows display name from the API
+
+    TypeError: response.json is not a function
+
+       7 |   const response = await fetch(`${API_URL}/users/${id}`);
+       8 |   if (!response.ok) return ANONYMOUS;
+    >  9 |   const data = await response.json();
+         |                                ^
+      10 |   return { displayName: data.displayName };
+      11 | }
+
+      at loadProfile (src/profile.js:9:34)
+      at Object.<anonymous> (tests/profile.test.js:9:21)
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 2 passed, 3 total
+Snapshots:   0 total
+Time:        0.921 s
+Ran all test suites.
+Error: Process completed with exit code 1.

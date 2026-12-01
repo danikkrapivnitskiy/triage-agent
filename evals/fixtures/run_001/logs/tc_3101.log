@@ -1,0 +1,35 @@
+##[group]Run python -m pytest --tb=short -p no:cacheprovider tests/
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-8.2.2, pluggy-1.5.0
+rootdir: /home/runner/work/shop-service/shop-service
+configfile: pyproject.toml
+plugins: cov-5.0.0, timeout-2.3.1
+timeout: 30.0s
+collected 4 items
+
+tests/test_pricing.py F.                                                 [ 50%]
+tests/test_cart.py ..                                                    [100%]
+
+=================================== FAILURES ===================================
+____________________ test_checkout_applies_member_rate ____________________
+tests/test_pricing.py:13: in test_checkout_applies_member_rate
+    assert total == Decimal("160.00")
+E   AssertionError: assert Decimal('180.00') == Decimal('160.00')
+E    +  where Decimal('180.00') = checkout_total(Cart(lines=[Line(sku='A-17', qty=2, unit_price=Decimal('100.00'))]), member_rate=20)
+----------------------------- Captured stderr call -----------------------------
+2024-05-14 09:12:03,411 INFO  shop.pricing  subtotal=200.00 member_rate=20
+2024-05-14 09:12:03,412 DEBUG shop.pricing apply_discount(subtotal=Decimal('200.00'), percent=20)
+2024-05-14 09:12:03,413 INFO  shop.pricing  total=180.00
+=========================== short test summary info ============================
+FAILED tests/test_pricing.py::test_checkout_applies_member_rate - AssertionError: assert Decimal('180.00') == Decimal('160.00')
+========================= 1 failed, 3 passed in 0.31s ==========================
+
+--- relevant application code (from coverage context) ---
+shop/pricing.py
+  38 | def apply_discount(subtotal: Decimal, percent: int) -> Decimal:
+  39 |     """Return the subtotal reduced by `percent` percent."""
+  40 |     if percent <= 0:
+  41 |         return subtotal
+  42 |     return subtotal - Decimal(percent)
+
+Error: Process completed with exit code 1.

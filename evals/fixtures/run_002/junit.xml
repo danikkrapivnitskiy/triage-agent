@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="pytest" tests="3" failures="1" errors="0" time="5.87">
+    <testcase id="tc_4201" name="test_session_picks_up_new_token" classname="tests.test_session" file="tests/test_session.py" time="0.62">
+      <failure type="AssertionError" message="assert 'tok-old' == 'tok-new'">tests/test_session.py:10: AssertionError</failure>
+    </testcase>
+    <testcase id="tc_4202" name="test_session_expires_after_ttl" classname="tests.test_session" file="tests/test_session.py" time="0.11"/>
+    <testcase id="tc_4203" name="test_session_logout_clears_store" classname="tests.test_session" file="tests/test_session.py" time="0.03"/>
+  </testsuite>
+</testsuites>

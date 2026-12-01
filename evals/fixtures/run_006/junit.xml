@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="jest" tests="4" failures="2" errors="0" time="1.48">
+    <testcase id="tc_8601" name="splits 25 items into pages of 10" classname="inventory.pagination" file="tests/pagination.test.js" time="0.004">
+      <failure type="Error" message="expect(received).toBe(expected) // Object.is equality">at Object.&lt;anonymous&gt; (tests/pagination.test.js:7:41)</failure>
+    </testcase>
+    <testcase id="tc_8602" name="last page holds the remainder" classname="inventory.pagination" file="tests/pagination.test.js" time="0.002">
+      <failure type="Error" message="expect(received).toHaveLength(expected)">at Object.&lt;anonymous&gt; (tests/pagination.test.js:11:38)</failure>
+    </testcase>
+    <testcase id="tc_8603" name="labels the first page" classname="inventory.pagination" file="tests/pagination.test.js" time="0.001"/>
+    <testcase id="tc_8604" name="formats stock level" classname="inventory.format" file="tests/format.test.js" time="0.001"/>
+  </testsuite>
+</testsuites>

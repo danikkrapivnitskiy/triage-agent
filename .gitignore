@@ -1,0 +1,24 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# local-only notes and tooling
+docs/
+.cursor/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# run artifacts
+runs/
+evals/results/
+allure-results/
+allure-report/
+.DS_Store

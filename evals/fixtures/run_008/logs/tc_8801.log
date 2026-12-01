@@ -1,0 +1,36 @@
+> notify-web@1.12.0 test
+> jest --ci tests/notifications.test.js
+
+ FAIL  tests/notifications.test.js (2.9 s)
+  notifications
+    ✕ delivers order update to subscribed client (621 ms)
+    ✓ ignores messages for other channels (312 ms)
+    ✓ reconnects after a dropped connection (1120 ms)
+
+  ● notifications › delivers order update to subscribed client
+
+    TimeoutError: no message within 200 ms
+
+      4 |   test('delivers order update to subscribed client', async () => {
+      5 |     const client = await connect('orders');
+    > 6 |     const message = await client.nextMessage({ timeoutMs: 200 });
+        |                     ^
+      7 |     expect(message.type).toBe('order.updated');
+      8 |   });
+      9 |
+
+      at Object.<anonymous> (tests/notifications.test.js:6:21)
+
+  console.log
+    [socket] subscribed channel=orders at t=0 ms
+    [socket] broker ack at t=38 ms
+    [socket] waiting for next frame, timeout 200 ms
+    [socket] frame order.updated received at t=241 ms, wait deadline was t=238 ms
+
+[runner] cpu load average: 0.62 0.48 0.40, memory free: 5.1G of 7.0G
+[runner] network check: broker.internal reachable, rtt 2 ms
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 2 passed, 3 total
+Time:        2.961 s
+Error: Process completed with exit code 1.

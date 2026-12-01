@@ -1,0 +1,9 @@
+# USD per 1M tokens, by exact model name.
+# PLACEHOLDER: these prices are plausible guesses, not measured. Fill them from the gateway's
+# `usage.cost` field or its price list before quoting any cost. A model missing here gives
+# cost = n/a in the report; nothing is invented.
+models:
+  amazon-bedrock/us.anthropic.claude-haiku-4-5-20251001-v1:0:
+    input_per_1m: 1.0
+    output_per_1m: 5.0
+    verified: false  # set true only after checking the gateway cost field or price list

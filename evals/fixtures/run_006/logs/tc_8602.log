@@ -1,0 +1,35 @@
+> inventory-web@2.8.1 test
+> jest --ci tests/pagination.test.js
+
+ FAIL  tests/pagination.test.js
+  pagination
+    ✕ splits 25 items into pages of 10 (4 ms)
+    ✕ last page holds the remainder (2 ms)
+    ✓ labels the first page (1 ms)
+
+  ● pagination › last page holds the remainder
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 5
+    Received length: 10
+    Received array:  [{"id": 11}, {"id": 12}, {"id": 13}, {"id": 14}, {"id": 15}, {"id": 16}, {"id": 17}, {"id": 18}, {"id": 19}, {"id": 20}]
+
+       9 |
+      10 |   test('last page holds the remainder', () => {
+    > 11 |     expect(sliceItems(items, 3, 10)).toHaveLength(5);
+         |                                      ^
+      12 |   });
+      13 |
+      14 |   test('labels the first page', () => {
+
+      at Object.<anonymous> (tests/pagination.test.js:11:38)
+
+  console.log
+    [pagination] pageCount total=25 size=10 -> Math.floor(2.5) = 2
+    [pagination] sliceItems page=3 clamped to last page 2
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 1 passed, 3 total
+Time:        1.482 s
+Error: Process completed with exit code 1.

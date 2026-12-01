@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="pytest" tests="4" failures="1" errors="0" time="0.96">
+    <testcase id="tc_6401" name="test_listing_returns_all_saved_notes" classname="tests.test_notes" file="tests/test_notes.py" time="0.01">
+      <failure type="AssertionError" message="assert 1 == 3">tests/test_notes.py:20: AssertionError</failure>
+    </testcase>
+    <testcase id="tc_6402" name="test_save_note_assigns_id" classname="tests.test_notes" file="tests/test_notes.py" time="0.01"/>
+    <testcase id="tc_6403" name="test_save_second_note_increments_id" classname="tests.test_notes" file="tests/test_notes.py" time="0.01"/>
+    <testcase id="tc_6404" name="test_delete_unknown_note_raises" classname="tests.test_notes" file="tests/test_notes.py" time="0.01"/>
+  </testsuite>
+</testsuites>

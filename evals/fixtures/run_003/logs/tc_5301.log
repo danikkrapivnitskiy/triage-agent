@@ -1,0 +1,40 @@
+##[group]Run python -m pytest tests/test_export.py --tb=short
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-8.2.2, pluggy-1.5.0
+rootdir: /work/reporting
+collected 3 items
+
+tests/test_export.py E                                                   [ 33%]
+tests/test_export.py ..                                                  [100%]
+
+==================================== ERRORS ====================================
+____________________ ERROR at call of test_export_monthly_archive ____________________
+tests/test_export.py:7: in test_export_monthly_archive
+    path = build_archive(period="2024-04", out_dir=tmp_out)
+reporting/export.py:57: in build_archive
+    shutil.copyfileobj(src, dst)
+/usr/lib/python3.12/shutil.py:200: in copyfileobj
+    fdst_write(buf)
+E   OSError: [Errno 28] No space left on device
+----------------------------- Captured stderr setup ----------------------------
+2024-06-02 03:14:55 WARN  runner  workspace volume usage above 95%
+2024-06-02 03:15:20 ERROR runner  write failed: /work/out/archive.tar.gz (28)
+----------------------------- Diagnostics (post-step) --------------------------
+$ df -h /work /tmp
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          20G   20G     0 100% /work
+tmpfs           3.9G  1.1M  3.9G   1% /tmp
+$ du -sh /work/* /work/.pip-cache | sort -h
+4.0K    /work/out
+412M    /work/reporting
+2.1G    /work/.pip-cache
+17G     /work/build-cache-2024-03
+$ du -sh /work
+20G     /work
+$ ls -la /work/out
+total 0
+-rw-r--r-- 1 runner runner 0 Jun  2 03:15 archive.tar.gz
+=========================== short test summary info ============================
+ERROR tests/test_export.py::test_export_monthly_archive - OSError: [Errno 28] No space left on device
+==================== 2 passed, 1 error in 48.20s ====================
+Error: Process completed with exit code 1.

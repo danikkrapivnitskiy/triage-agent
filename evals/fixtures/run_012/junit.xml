@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="pytest" tests="3" failures="2" errors="0" time="0.07">
+    <testcase id="tc_9201" name="test_monthly_title_uses_current_month" classname="tests.test_report_titles" file="tests/test_report_titles.py" time="0.01">
+      <failure type="AssertionError" message="assert 'Report 2024-06' == 'Report 2024-05'">tests/test_report_titles.py:5: AssertionError</failure>
+    </testcase>
+    <testcase id="tc_9202" name="test_cover_page_shows_period" classname="tests.test_report_titles" file="tests/test_report_titles.py" time="0.01">
+      <failure type="AssertionError" message="assert 'Period: June 2024' == 'Period: May 2024'">tests/test_report_titles.py:9: AssertionError</failure>
+    </testcase>
+    <testcase id="tc_9203" name="test_titles_are_ascii" classname="tests.test_report_titles" file="tests/test_report_titles.py" time="0.01"/>
+  </testsuite>
+</testsuites>

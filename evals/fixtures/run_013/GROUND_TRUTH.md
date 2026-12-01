@@ -1,0 +1,2 @@
+test_bug. The test mocks `node-fetch` with `{ ok: true, body: {...} }`, but a real fetch response exposes `json()`, which the application correctly calls; the mock in the test source lacks it, hence `response.json is not a function`.
+Distractor: the top stack frame is in application code (`src/profile.js:9`), which suggests a product bug; only the test source (the mock shape) reveals the real cause. The passing test with `ok: false` never reaches `json()`.

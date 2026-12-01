@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="pytest" tests="3" failures="0" errors="1" time="48.20">
+    <testcase id="tc_5301" name="test_export_monthly_archive" classname="tests.test_export" file="tests/test_export.py" time="31.77">
+      <error type="OSError" message="[Errno 28] No space left on device: '/work/out/archive.tar.gz'">tests/test_export.py:7: OSError</error>
+    </testcase>
+    <testcase id="tc_5302" name="test_export_header_row" classname="tests.test_export" file="tests/test_export.py" time="0.02"/>
+    <testcase id="tc_5303" name="test_export_empty_period" classname="tests.test_export" file="tests/test_export.py" time="0.01"/>
+  </testsuite>
+</testsuites>

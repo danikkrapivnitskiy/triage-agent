@@ -1,0 +1,2 @@
+product_bug. `CouponService.apply` (CouponService.java:57) dereferences `cart.customer()` which is null for guest carts, although the service itself logs "cart of guest session" and the test builds a legal guest cart.
+The top stack frame is application code, not test code. Distractor: a NullPointerException can look like a missing test setup, but the test passes `null` as a supported guest value; the evidence is in the log only.

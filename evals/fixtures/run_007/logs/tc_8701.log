@@ -1,0 +1,32 @@
+[INFO] Scanning for projects...
+[INFO] --- maven-surefire-plugin:3.2.5:test (default-test) @ checkout-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.acme.checkout.CouponServiceTest
+10:22:41.118 [main] INFO  c.a.checkout.CouponService - applying coupon WELCOME10 to cart of member c-1
+10:22:41.131 [main] INFO  c.a.checkout.CouponService - applying coupon WELCOME10 to cart of guest session
+10:22:41.133 [main] INFO  c.a.checkout.CouponService - applying coupon NOPE to cart of member c-1
+[ERROR] Tests run: 3, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.412 s <<< FAILURE! - in com.acme.checkout.CouponServiceTest
+[ERROR] com.acme.checkout.CouponServiceTest.guestCartAcceptsWelcomeCoupon  Time elapsed: 0.021 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "com.acme.checkout.Customer.tier()" because the return value of "com.acme.checkout.Cart.customer()" is null
+	at com.acme.checkout.CouponService.apply(CouponService.java:57)
+	at com.acme.checkout.CouponServiceTest.guestCartAcceptsWelcomeCoupon(CouponServiceTest.java:22)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO]
+[INFO] Results:
+[INFO]
+[ERROR] Errors:
+[ERROR]   CouponServiceTest.guestCartAcceptsWelcomeCoupon:22 » NullPointer Cannot invoke "com.acme.checkout.Customer.tier()" because the return value of "com.acme.checkout.Cart.customer()" is null
+[INFO]
+[ERROR] Tests run: 3, Failures: 0, Errors: 1, Skipped: 0
+[INFO]
+[INFO] BUILD FAILURE
+[INFO] Total time:  6.904 s
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project checkout-service: There are test failures.
+Error: Process completed with exit code 1.

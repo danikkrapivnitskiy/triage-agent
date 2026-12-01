@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="jest" tests="3" failures="1" errors="0" time="2.96">
+    <testcase id="tc_8801" name="delivers order update to subscribed client" classname="notify.socket" file="tests/notifications.test.js" time="0.62">
+      <failure type="TimeoutError" message="no message within 200 ms">at Object.&lt;anonymous&gt; (tests/notifications.test.js:6:21)</failure>
+    </testcase>
+    <testcase id="tc_8802" name="ignores messages for other channels" classname="notify.socket" file="tests/notifications.test.js" time="0.31"/>
+    <testcase id="tc_8803" name="reconnects after a dropped connection" classname="notify.socket" file="tests/notifications.test.js" time="1.12"/>
+  </testsuite>
+</testsuites>

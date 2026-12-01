@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="pytest" tests="3" failures="0" errors="1" time="0.58">
+    <testcase id="tc_9001" name="test_sandbox_charge_is_accepted" classname="tests.test_sandbox_charge" file="tests/test_sandbox_charge.py" time="0.03">
+      <error type="payments.errors.ConfigError" message="PAYMENT_SANDBOX_KEY is empty">tests/test_sandbox_charge.py:8: ConfigError</error>
+    </testcase>
+    <testcase id="tc_9002" name="test_charge_rejects_zero_amount" classname="tests.test_sandbox_charge" file="tests/test_sandbox_charge.py" time="0.01"/>
+    <testcase id="tc_9003" name="test_charge_formats_currency" classname="tests.test_sandbox_charge" file="tests/test_sandbox_charge.py" time="0.01"/>
+  </testsuite>
+</testsuites>

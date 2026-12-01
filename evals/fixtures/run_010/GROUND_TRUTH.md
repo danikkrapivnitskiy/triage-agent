@@ -1,0 +1,2 @@
+env_issue. The CI job runs for a pull request from a fork, so the secret `PAYMENT_SANDBOX_KEY` is not provided: the log shows the empty `env:` value and the runner warning that secrets are not passed to fork workflows.
+Distractor: the failure is raised inside application code (`payments/client.py`) and the test itself is sound; the two offline tests pass, so the code works when it has no secret to read.

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="pytest" tests="4" failures="2" errors="0" time="0.64">
+    <testcase id="tc_8901" name="test_invoice_due_in_thirty_days" classname="tests.test_invoice_dates" file="tests/test_invoice_dates.py" time="0.02">
+      <failure type="AssertionError" message="assert datetime.datetime(2024, 6, 11, 8, 14, 59, tzinfo=datetime.timezone.utc) == datetime.datetime(2024, 6, 11, 8, 15, tzinfo=datetime.timezone.utc)">tests/test_invoice_dates.py:9: AssertionError</failure>
+    </testcase>
+    <testcase id="tc_8902" name="test_invoice_reminder_a_week_before_due" classname="tests.test_invoice_dates" file="tests/test_invoice_dates.py" time="0.01">
+      <failure type="AssertionError" message="assert datetime.datetime(2024, 6, 4, 8, 14, 59, tzinfo=datetime.timezone.utc) == datetime.datetime(2024, 6, 4, 8, 15, tzinfo=datetime.timezone.utc)">tests/test_invoice_dates.py:15: AssertionError</failure>
+    </testcase>
+    <testcase id="tc_8903" name="test_invoice_number_has_prefix" classname="tests.test_invoice_dates" file="tests/test_invoice_dates.py" time="0.01"/>
+    <testcase id="tc_8904" name="test_invoice_total_sums_lines" classname="tests.test_invoice_total" file="tests/test_invoice_total.py" time="0.01"/>
+  </testsuite>
+</testsuites>

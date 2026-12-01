@@ -1,0 +1,2 @@
+env_issue. The test job runs on JDK 17 (class file version 61) but reuses `target/classes` cached from a JDK 21 build job (class file version 65), so every test touching `IsoParser` fails at class loading; the unrelated `ClockTest` passes.
+Distractor: two failing tests with Java stack traces look like a code defect, but both fail with the same `UnsupportedClassVersionError` and the log names the mismatched JDKs; test and application code are correct.

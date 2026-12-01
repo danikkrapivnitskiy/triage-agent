@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="surefire" tests="3" failures="0" errors="2" time="0.19">
+    <testcase id="tc_9101" name="parsesOffsetDates" classname="com.acme.time.IsoParserTest" file="tests/IsoParserTest.java" time="0.011">
+      <error type="java.lang.UnsupportedClassVersionError" message="com/acme/time/IsoParser has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0">at com.acme.time.IsoParserTest.parsesOffsetDates(IsoParserTest.java:13)</error>
+    </testcase>
+    <testcase id="tc_9102" name="rejectsGarbage" classname="com.acme.time.IsoParserTest" file="tests/IsoParserTest.java" time="0.004">
+      <error type="java.lang.UnsupportedClassVersionError" message="com/acme/time/IsoParser has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0">at com.acme.time.IsoParserTest.rejectsGarbage(IsoParserTest.java:19)</error>
+    </testcase>
+    <testcase id="tc_9103" name="systemClockIsMonotonic" classname="com.acme.time.ClockTest" file="tests/ClockTest.java" time="0.002"/>
+  </testsuite>
+</testsuites>

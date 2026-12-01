@@ -1,0 +1,20 @@
+##[group]Run actions/setup-java@v4
+Resolved Java 17.0.11+9 from tool-cache
+JAVA_HOME=/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.11-9/x64
+##[endgroup]
+##[group]Run mvn -B surefire:test
+Runner Image: ubuntu-22.04, version 20240610.1.0
+openjdk version "17.0.11" 2024-04-16
+[INFO] Reusing target/classes restored from cache key build-main-jdk21-5c1e9a
+[INFO] --- maven-surefire-plugin:3.2.5:test (default-cli) @ time-utils ---
+[INFO] Running com.acme.time.IsoParserTest
+[ERROR] com.acme.time.IsoParserTest.rejectsGarbage  Time elapsed: 0.004 s  <<< ERROR!
+java.lang.UnsupportedClassVersionError: com/acme/time/IsoParser has been compiled by a more recent version of the Java Runtime (class file version 65.0), this version of the Java Runtime only recognizes class file versions up to 61.0
+	at java.base/java.lang.ClassLoader.defineClass1(Native Method)
+	at com.acme.time.IsoParserTest.rejectsGarbage(IsoParserTest.java:19)
+
+[INFO] Running com.acme.time.ClockTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s - in com.acme.time.ClockTest
+[ERROR] Tests run: 3, Failures: 0, Errors: 2, Skipped: 0
+[INFO] BUILD FAILURE
+Error: Process completed with exit code 1.

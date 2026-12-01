@@ -1,0 +1,27 @@
+##[group]Run python -m pytest --tb=short tests/test_sandbox_charge.py
+env:
+  PAYMENT_SANDBOX_KEY:
+  PAYMENT_SANDBOX_URL: https://sandbox.pay.example.test
+##[endgroup]
+##[warning]Secrets are not passed to workflows triggered by a pull request from a fork; PAYMENT_SANDBOX_KEY resolved to an empty string.
+============================= test session starts ==============================
+platform linux -- Python 3.12.4, pytest-8.2.2, pluggy-1.5.0
+rootdir: /home/runner/work/payments-sdk/payments-sdk
+collected 3 items
+
+tests/test_sandbox_charge.py E..                                         [100%]
+
+==================================== ERRORS ====================================
+______________ ERROR at call of test_sandbox_charge_is_accepted ______________
+tests/test_sandbox_charge.py:8: in test_sandbox_charge_is_accepted
+    client = SandboxClient.from_env()
+payments/client.py:31: in from_env
+    raise ConfigError("PAYMENT_SANDBOX_KEY is empty")
+E   payments.errors.ConfigError: PAYMENT_SANDBOX_KEY is empty
+----------------------------- Captured log call ------------------------------
+DEBUG    payments.client:client.py:27 reading PAYMENT_SANDBOX_URL=https://sandbox.pay.example.test
+DEBUG    payments.client:client.py:29 reading PAYMENT_SANDBOX_KEY: length 0
+=========================== short test summary info ============================
+ERROR tests/test_sandbox_charge.py::test_sandbox_charge_is_accepted - payments.errors.ConfigError: PAYMENT_SANDBOX_KEY is empty
+==================== 2 passed, 1 error in 0.58s ====================
+Error: Process completed with exit code 1.

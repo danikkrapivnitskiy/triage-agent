@@ -1,0 +1,104 @@
+{
+  "verdict": {
+    "category": "product_bug",
+    "confidence": 0.6,
+    "evidence": [
+      "assert Decimal('180.00') == Decimal('160.00')"
+    ],
+    "suggested_action": "Fix it"
+  },
+  "stop_reason": "final",
+  "steps": 2,
+  "events": [
+    {
+      "step": 1,
+      "type": "model",
+      "tool": null,
+      "args": null,
+      "result": null,
+      "error": null,
+      "hook": null,
+      "reason": null,
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 2
+      },
+      "elapsed_s": 0.0
+    },
+    {
+      "step": 1,
+      "type": "tool_call",
+      "tool": "list_failures",
+      "args": {},
+      "result": null,
+      "error": null,
+      "hook": null,
+      "reason": null,
+      "usage": null,
+      "elapsed_s": 0.0
+    },
+    {
+      "step": 1,
+      "type": "tool_result",
+      "tool": "list_failures",
+      "args": null,
+      "result": "[{\"test_id\": \"tc_3101\", \"name\": \"test_checkout_applies_member_rate\", \"error_type\": \"AssertionError\", \"message\": \"assert Decimal('180.00') == Decimal('160.00')\", \"duration_s\": 0.04}]",
+      "error": null,
+      "hook": null,
+      "reason": null,
+      "usage": null,
+      "elapsed_s": 0.0
+    },
+    {
+      "step": 2,
+      "type": "model",
+      "tool": null,
+      "args": null,
+      "result": null,
+      "error": null,
+      "hook": null,
+      "reason": null,
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 2
+      },
+      "elapsed_s": 0.0
+    },
+    {
+      "step": 2,
+      "type": "tool_call",
+      "tool": "submit_verdict",
+      "args": {
+        "category": "product_bug",
+        "confidence": 0.6,
+        "evidence": [
+          "assert Decimal('180.00') == Decimal('160.00')"
+        ],
+        "suggested_action": "Fix it"
+      },
+      "result": null,
+      "error": null,
+      "hook": null,
+      "reason": null,
+      "usage": null,
+      "elapsed_s": 0.0
+    },
+    {
+      "step": 2,
+      "type": "tool_result",
+      "tool": "submit_verdict",
+      "args": null,
+      "result": "verdict accepted: product_bug",
+      "error": null,
+      "hook": null,
+      "reason": null,
+      "usage": null,
+      "elapsed_s": 0.0
+    }
+  ],
+  "usage": {
+    "input_tokens": 20,
+    "output_tokens": 4
+  },
+  "duration_s": 0.0
+}

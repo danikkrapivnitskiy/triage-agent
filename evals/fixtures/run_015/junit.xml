@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="pytest" tests="3" failures="1" errors="0" time="0.21">
+    <testcase id="tc_9501" name="test_nightly_sync_marks_batch_done" classname="tests.test_sync" file="tests/test_sync.py" time="0.05">
+      <failure type="AssertionError" message="assert False">tests/test_sync.py:6: AssertionError</failure>
+    </testcase>
+    <testcase id="tc_9502" name="test_nightly_sync_skips_empty_batch" classname="tests.test_sync" file="tests/test_sync.py" time="0.01"/>
+    <testcase id="tc_9503" name="test_nightly_sync_reports_duration" classname="tests.test_sync" file="tests/test_sync.py" time="0.02"/>
+  </testsuite>
+</testsuites>

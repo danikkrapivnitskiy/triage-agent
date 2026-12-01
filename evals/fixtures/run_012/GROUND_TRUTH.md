@@ -1,0 +1,2 @@
+test_bug. The tests compare against the hard-coded strings "Report 2024-05" and "Period: May 2024" without freezing the clock, while the functions correctly follow the current date (the log shows now=2024-06-03); the tests passed only in May.
+The log alone shows the mismatch; the test source (literal expectations, no time control) is what proves the test is at fault. Distractor: an assertion mismatch in application output looks like a product bug.
