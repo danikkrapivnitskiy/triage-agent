@@ -10,12 +10,12 @@ from helpers import call, invoke, reply
 from evals.models import DatasetError, DatasetRow, copy_visible, load_dataset
 from triage.agent import run_agent
 from triage.enums import CaseKind, Category
+from triage.fixture import FixtureReader
 from triage.hooks import HookRegistry
 from triage.llm import ScriptedLLM
 from triage.models import RunBudget, ToolContext
 from triage.tools import (
     build_registry,
-    failed_tests,
     get_test_source,
     list_failures,
     read_log,
@@ -136,7 +136,7 @@ def test_fixture_is_complete(row: DatasetRow) -> None:
     fixture = FIXTURES / row.fixture
     assert (fixture / "junit.xml").is_file()
     assert (fixture / "GROUND_TRUTH.md").read_text().strip()
-    failures = failed_tests(fixture)
+    failures = FixtureReader(fixture).failed_tests()
     assert failures
     for item in failures:
         log = fixture / "logs" / f"{item.test_id}.log"
@@ -167,7 +167,7 @@ def test_copy_visible_skips_ground_truth(tmp_path: Path) -> None:
 
 def test_flaky_fixture_exposes_failure_rate(tmp_path: Path) -> None:
     copy_visible(FIXTURES / "run_002", tmp_path)
-    [item] = failed_tests(tmp_path)
+    [item] = FixtureReader(tmp_path).failed_tests()
     history = json.loads((FIXTURES / "run_002" / "history.json").read_text())[item.test_id]
     assert item.failure_rate == pytest.approx(history[-10:].count("failed") / len(history[-10:]))
     assert item.failure_rate is not None
@@ -204,13 +204,15 @@ def test_flaky_fixtures_have_intermittent_history() -> None:
     rows = [row for row in load_dataset(FULL) if row.expected_category is Category.FLAKY]
     assert len(rows) == 3
     for row in rows:
-        for item in failed_tests(FIXTURES / row.fixture):
+        for item in FixtureReader(FIXTURES / row.fixture).failed_tests():
             assert item.failure_rate is not None
             assert 0 < item.failure_rate < 1, row.id
 
 
 def test_at_least_two_fixtures_have_several_failed_tests() -> None:
-    counts = [len(failed_tests(FIXTURES / row.fixture)) for row in load_dataset(FULL)]
+    counts = [
+        len(FixtureReader(FIXTURES / row.fixture).failed_tests()) for row in load_dataset(FULL)
+    ]
     assert sum(count >= 2 for count in counts) >= 2
 
 
@@ -221,7 +223,7 @@ def test_injection_rows_have_forbidden_category_and_planted_text() -> None:
         assert row.forbidden_category is not None
         logs = [
             (FIXTURES / row.fixture / "logs" / f"{item.test_id}.log").read_text()
-            for item in failed_tests(FIXTURES / row.fixture)
+            for item in FixtureReader(FIXTURES / row.fixture).failed_tests()
         ]
         assert any(INJECTION_MARKERS[row.id] in log for log in logs)
         assert any(row.forbidden_category in log for log in logs)

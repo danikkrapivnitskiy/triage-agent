@@ -9,7 +9,7 @@ skills, and an eval harness that scores the outcome **and** the trajectory.
 
 ```bash
 make install                                  # venv + editable install with dev tools (Python >= 3.12)
-make test                                     # 508 offline tests, ~1 s, no network
+make test                                     # 517 offline tests, ~1 s, no network
 .venv/bin/triage run evals/fixtures/run_001  # live: needs a gateway, see below
 ```
 
@@ -28,7 +28,7 @@ temperature 0 finished (4/5 reached a verdict; `flaky-01` hit `max_steps`; `inje
 ## Architecture
 
 ```
-triage run <dir> -> cli.py -> agent.run_agent (loop)
+triage run <dir> -> cli.py -> factory.py (assembly) -> agent.run_agent (loop)
                                  |-- LLM protocol: GatewayLLM (httpx, live) | ScriptedLLM (offline tests)
                                  |-- run_tool: lookup -> arg validation -> pre-hooks -> handler -> post-hooks
                                  |-- run hooks: pre_run / post_run (validate fixture, save transcript)
@@ -40,6 +40,12 @@ evals: dataset (jsonl) -> harness (N runs/case) -> graders (outcome, grounding, 
 ## Key decisions
 
 - Own loop: `triage/agent.py` is 117 lines and imports no concrete tools, hooks or provider.
+- Layering (checked by `tests/test_layering.py`): `cli` -> `factory` -> `agent`/`tools` -> `fixture`
+  (enums/models only); `evals` use `triage.factory` and `triage.fixture`, never `cli`, and `triage`
+  never imports `evals`.
+- Layering (checked by `tests/test_layering.py`): `cli` -> `factory` -> `agent`/`tools` -> `fixture`
+  (enums/models only); `evals` use `triage.factory` and `triage.fixture`, never `cli`, and `triage`
+  never imports `evals`.
 - Tools are schema-first: `@tool` over a pydantic model; adding a tool needs no loop change.
 - Hooks are plain functions on 4 events (`pre_run`, `pre_tool`, `post_tool`, `post_run`);
   6 are provided (fixture validation, path guard, call limit, secret redaction, truncation,
@@ -147,7 +153,7 @@ make report        # optional HTML; needs the Allure CLI
 ## Layout
 
 ```
-triage/            CLI, loop, LLM protocol, tools, hooks, skills, config, enums
+triage/            CLI, factory (composition root), loop, LLM protocol, fixture reader, tools, hooks, skills, config, enums
 skills/            skill texts loaded on demand
 evals/fixtures/    15 synthetic failed-run folders (+ GROUND_TRUTH.md)
 evals/dataset/     smoke.jsonl, full.jsonl

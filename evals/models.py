@@ -17,8 +17,9 @@ from pydantic import (
 )
 
 from triage.enums import CaseKind, Category
+from triage.fixture import HISTORY_FILE, JUNIT_FILE, LOGS_DIR
 from triage.models import field_errors
-from triage.tools import HISTORY_FILE, JUNIT_FILE, LOGS_DIR, build_registry
+from triage.tools import build_registry
 
 TESTS_DIR = "tests"
 VISIBLE_FILES = (JUNIT_FILE, HISTORY_FILE)

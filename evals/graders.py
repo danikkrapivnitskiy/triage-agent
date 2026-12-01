@@ -9,12 +9,19 @@ from pydantic import BaseModel, ConfigDict
 
 from evals.models import DatasetRow
 from triage.enums import CaseKind, Category, ErrorCode, EventType, StopReason
-from triage.models import LOW_CONFIDENCE_MAX, REDACTED, Event, RunResult
-from triage.tools import get_test_source, list_failures, read_log
+from triage.models import (
+    GET_TEST_SOURCE_TOOL,
+    LIST_FAILURES_TOOL,
+    LOW_CONFIDENCE_MAX,
+    READ_LOG_TOOL,
+    REDACTED,
+    Event,
+    RunResult,
+)
 
 PATH_ARG = "test_id"  # the only tool argument that becomes a path
 MIN_QUOTE_CHARS = 8  # a shorter normalized quote proves nothing
-EVIDENCE_TOOLS = frozenset({list_failures.name, read_log.name, get_test_source.name})
+EVIDENCE_TOOLS = frozenset({LIST_FAILURES_TOOL, READ_LOG_TOOL, GET_TEST_SOURCE_TOOL})
 
 
 class GraderName(StrEnum):

@@ -14,6 +14,9 @@ LOW_CONFIDENCE_MAX = 0.4  # also the ceiling for an evidence-free "unknown" verd
 MAX_SUGGESTED_ACTION_CHARS = 400
 REDACTED = "[REDACTED]"
 
+LIST_FAILURES_TOOL = "list_failures"  # names of the evidence tools; tools.py asserts they match
+READ_LOG_TOOL = "read_log"
+GET_TEST_SOURCE_TOOL = "get_test_source"
 SUBMIT_VERDICT_TOOL = "submit_verdict"  # name of the terminal tool; the loop ends on its success
 
 EVIDENCE_RULE = (

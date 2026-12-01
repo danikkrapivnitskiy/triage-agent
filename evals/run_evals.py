@@ -33,9 +33,9 @@ from evals.report import (
     load_pricing,
     render_markdown,
 )
-from triage.cli import make_gateway, run_with_settings
 from triage.config import PROJECT_ROOT, Settings, load_settings
 from triage.enums import EventType, ExitCode, StopReason
+from triage.factory import make_gateway, run_with_settings
 from triage.llm import LLM
 from triage.models import RunResult, Usage
 from triage.skills import SkillError

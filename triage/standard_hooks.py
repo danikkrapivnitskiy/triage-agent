@@ -12,19 +12,10 @@ from functools import partial
 from pathlib import Path
 from typing import Any
 
+from triage.fixture import JUNIT_FILE, LOGS_DIR, FixtureReader, ToolError, UnsafePath
 from triage.hooks import Allow, Block, HookRegistry, RunContext
 from triage.models import REDACTED, RunResult, ToolContext
-from triage.tools import (
-    JUNIT_FILE,
-    LOGS_DIR,
-    ToolError,
-    UnsafePath,
-    get_test_source,
-    load_skill,
-    log_path,
-    read_log,
-    source_path,
-)
+from triage.tools import get_test_source, load_skill, read_log
 
 SECRET_KEY = r"(?:password|token|api[_-]?key)"
 # Every pattern is linear-time: no nested quantifiers, nothing before the keyword.
@@ -69,9 +60,10 @@ def path_guard(ctx: ToolContext) -> Allow | Block:
     test_id = ctx.args.get("test_id")
     if not isinstance(test_id, str):
         return Block("test_id must be a string")
-    build = source_path if ctx.tool == get_test_source.name else log_path
+    reader = FixtureReader(ctx.root)
+    build = reader.source_path if ctx.tool == get_test_source.name else reader.log_path
     try:
-        build(ctx.root, test_id)
+        build(test_id)
     except UnsafePath as exc:
         return Block(str(exc))
     except ToolError:

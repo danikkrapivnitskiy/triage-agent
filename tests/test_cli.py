@@ -8,7 +8,7 @@ import httpx
 import pytest
 from helpers import VERDICT_ARGS, call, reply
 
-from triage import cli
+from triage import cli, factory
 from triage.config import Settings
 from triage.enums import STOP_REASON_EXIT_CODE, ExitCode, StopReason
 from triage.llm import ScriptedLLM
@@ -30,7 +30,7 @@ def skills_dir(tmp_path: Path) -> Path:
 def triage(
     root: Path, llm: ScriptedLLM, skills_dir: Path, tmp_path: Path, skills: bool = True
 ) -> RunResult:
-    return cli.run_triage(
+    return factory.run_triage(
         root,
         llm=llm,
         skills_dir=skills_dir,
@@ -207,7 +207,7 @@ class ClosingTransport(httpx.MockTransport):
 
 
 class Gateway:
-    """The real ``GatewayLLM`` built by ``cli.make_gateway`` on a mock transport."""
+    """The real ``GatewayLLM`` built by ``factory.make_gateway`` on a mock transport."""
 
     def __init__(self, settings: Settings, *bodies: dict[str, Any], status: int = 200) -> None:
         self.settings = settings
@@ -229,7 +229,7 @@ class Gateway:
         return cli.main(
             list(argv),
             load_settings=lambda: self.settings,
-            make_gateway=partial(cli.make_gateway, transport=self.transport),
+            make_gateway=partial(factory.make_gateway, transport=self.transport),
         )
 
 
